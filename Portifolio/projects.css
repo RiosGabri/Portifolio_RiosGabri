@@ -1,0 +1,97 @@
+/* Estilos exclusivos da página de projetos (projects.html). */
+
+.projects-group {
+    margin: 25px;
+    margin-bottom: 40px;
+}
+
+.projects-group > h2 {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 20px;
+}
+
+/* Grade responsiva: quantas colunas couberem, sem media query. */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 25px;
+}
+
+.featured-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+}
+
+.project-card {
+    background: var(--card);
+    padding: 22px 24px;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 6px 6px 12px var(--shadow-dark),
+                -6px -6px 12px var(--shadow-light);
+}
+
+.project-card h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.project-subtitle,
+.project-period {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.project-period {
+    font-style: italic;
+    font-size: 13px;
+}
+
+.project-summary {
+    margin: 0;
+    flex: 1;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: var(--accent);
+    box-shadow: inset 2px 2px 4px var(--shadow-dark),
+                inset -2px -2px 4px var(--shadow-light);
+}
+
+.project-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 4px;
+}
+
+.details-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.details-btn:hover {
+    text-decoration: underline;
+}
+
+/* Modal: espaçamento dos novos elementos */
+.modal .tags {
+    margin: 15px 0;
+}
