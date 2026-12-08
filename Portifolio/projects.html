@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projetos — Gabriel Parméra</title>
-    <link REL="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="projects.css">
 </head>
 
 <body>
@@ -21,68 +22,39 @@
     </nav>
 </header>
 
-<!-- ==============================
-     PROJETO 1 — MEDTAG
-================================= -->
-<section class="neu-card fade">
-    <h2>MedTag | Sistema de Controle de Estoque Hospitalar</h2>
-    <p><em>Ago/2025 — Dez/2025</em></p>
-    <p>
-        Protótipo de controle de estoque voltado aos contextos farmacêutico e hospitalar.
-        Integra processamento com Arduino, scripts em Python e uma interface web para acompanhar a entrada de novos insumos e visualizar atualizações de estoque em tempo real.
-    </p>
-    <p>
-        <a class="contact-link" href="https://github.com/LuisHigino/Projetos-1-G10" target="_blank" rel="noopener">Repositório no GitHub</a>
-    </p>
-</section>
-
-<!-- ==============================
-     PROJETO 2 — ADOÇÃO+
-================================= -->
-<section class="neu-card fade">
-    <h2>Adoção+ | Sistema de Gestão de Animais</h2>
-    <p><em>Out/2025 — Nov/2025</em></p>
-    <p>
-        Sistema de gerenciamento para adoção de animais, permitindo cadastrar e administrar informações dos animais e possíveis adotantes.
-        Também oferece controle de cuidados e atividades agendadas, além de sugestões personalizadas de adoção com base nas características de cada animal.
-    </p>
-    <p>
-        <a class="contact-link" href="https://github.com/eduardommb/fp-crud-animais" target="_blank" rel="noopener">Repositório no GitHub</a>
-    </p>
-</section>
-
-<!-- ==============================
-     PROJETO 3 — MATH
-================================= -->
-<section class="neu-card fade">
-    <h2>Math | Projetos de Cálculo</h2>
-    <p><em>Out/2025 — Dez/2025</em></p>
-    <p>
-        Coleção de aplicações em Python que exploram métodos numéricos e conceitos de Cálculo.
-        Inclui a implementação do Método da Bisseção para encontrar raízes de funções e uma aplicação para calcular áreas de piscinas irregulares utilizando interpolação, integração e o Método do Trapézio, com visualizações gráficas.
-    </p>
-    <p>
-        <a class="contact-link" href="https://github.com/LarissaGiovanna/math" target="_blank" rel="noopener">Repositório no GitHub</a>
-    </p>
-</section>
+<!-- Os projetos são gerados por projects.js a partir de projects-data.js -->
+<main id="projects-root">
+    <noscript>
+        <section class="neu-card">
+            <p>Ative o JavaScript para ver a lista de projetos.</p>
+        </section>
+    </noscript>
+</main>
 
 <footer class="neu-footer fade">
     <p>© 2025 — Desenvolvido por Gabriel Parméra</p>
 </footer>
 
 <!-- ==============================
-     MODAL (ESTRUTURA GLOBAL)
-     Mantido para a futura versão aprimorada dos cards;
-     sem botões .open-modal por enquanto.
+     MODAL DE DETALHES DO PROJETO
+     Preenchido por projects.js
 ================================= -->
 <div class="modal-bg" id="modal-bg">
     <div class="modal">
         <h2 id="modal-title"></h2>
+        <p class="project-period" id="modal-meta"></p>
         <p id="modal-desc"></p>
+        <div class="tags" id="modal-tags"></div>
+        <p id="modal-repo-wrap">
+            <a class="contact-link" id="modal-repo" target="_blank" rel="noopener">Repositório no GitHub</a>
+        </p>
         <button class="close-modal" id="close-modal">Fechar</button>
     </div>
 </div>
 
+<!-- Ordem importa: projects.js renderiza os cards antes de script.js aplicar o fade-in -->
+<script src="projects-data.js"></script>
+<script src="projects.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
