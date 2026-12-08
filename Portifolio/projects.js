@@ -61,6 +61,7 @@
         card.appendChild(el("h3", null, p.titulo));
         if (p.subtitulo) card.appendChild(el("p", "project-subtitle", p.subtitulo));
         card.appendChild(el("p", "project-period", p.periodo));
+        if (p.duracao) card.appendChild(el("p", "project-duration", "Duração: " + p.duracao));
         card.appendChild(el("p", "project-summary", p.resumo));
 
         if (p.tecnologias && p.tecnologias.length) {
@@ -108,8 +109,9 @@
         root.appendChild(criarGrupo("Destaques", destaques, "featured-grid"));
     }
 
-    const periodos = [...new Set(demais.map(p => p.periodo))].sort().reverse();
-    periodos.forEach(periodo => {
-        root.appendChild(criarGrupo(periodo, demais.filter(p => p.periodo === periodo)));
+    const anos = [...new Set(demais.map(p => p.periodo.match(/\d{4}/)?.[0]).filter(Boolean))].sort().reverse();
+    anos.forEach(ano => {
+        const projetosDoAno = demais.filter(p => p.periodo.includes(ano));
+        root.appendChild(criarGrupo(ano, projetosDoAno));
     });
 })();

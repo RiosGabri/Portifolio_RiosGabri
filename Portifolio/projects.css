@@ -50,6 +50,13 @@
     font-size: 13px;
 }
 
+.project-duration {
+    margin: 0;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+}
+
 .project-summary {
     margin: 0;
     flex: 1;
