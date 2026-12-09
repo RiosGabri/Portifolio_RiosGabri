@@ -1,9 +1,13 @@
 // Dados dos projetos exibidos em projects.html.
 // Para adicionar um projeto, inclua um objeto neste array.
+// A ordem no array não importa: a página ordena pela data de início.
 //
-// periodo:     intervalo de meses e anos em que o projeto foi desenvolvido.
+// periodo:     "Mês/AAAA até Mês/AAAA", com o mês em 3 letras em português
+//              (Jan, Fev, Mar, Abr, Mai, Jun, Jul, Ago, Set, Out, Nov, Dez).
+//              O primeiro "Mês/AAAA" define o ano e a posição na linha do tempo.
 // duracao:     tempo de duração do projeto.
-// destaque:    true leva o projeto para o bloco "Destaques" (manter 3 ou 4).
+// destaque:    true exibe o projeto também no bloco "Destaques" (manter 3 ou 4).
+//              Ele continua aparecendo na linha do tempo, no seu ano.
 // tecnologias: lista de strings; pode ficar vazia.
 // resumo:      uma ou duas linhas, exibidas no card.
 // descricao:   texto completo, exibido no modal.

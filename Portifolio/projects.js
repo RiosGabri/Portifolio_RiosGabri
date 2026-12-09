@@ -100,22 +100,55 @@
         return group;
     }
 
-    // --- Renderização ---
-    // Destaques no topo; o restante agrupado por ano de início, do mais recente ao mais antigo.
-    const destaques = projetos.filter(p => p.destaque);
-    const demais = projetos.filter(p => !p.destaque);
+    // --- Cronologia ---
+    // true: do mais recente ao mais antigo (anos e projetos dentro de cada ano).
+    // false: do mais antigo ao mais recente.
+    const RECENTE_PRIMEIRO = true;
 
+    const MESES = {
+        jan: 0, fev: 1, mar: 2, abr: 3, mai: 4, jun: 5,
+        jul: 6, ago: 7, set: 8, out: 9, nov: 10, dez: 11
+    };
+
+    // Início do projeto = primeiro "Mês/AAAA" de "periodo" (ex.: "Ago/2025 até Dez/2025").
+    // Retorna { ano, mes } ou null se não for possível ler o ano.
+    function inicioDe(p) {
+        const periodo = p.periodo || "";
+
+        const comMes = /([A-Za-z]{3})\/(\d{4})/.exec(periodo);
+        if (comMes) {
+            const mes = MESES[comMes[1].toLowerCase()];
+            if (mes !== undefined) return { ano: comMes[2], mes };
+            console.warn("projects.js: mês desconhecido em 'periodo' de", p.titulo, "— use Jan, Fev, Mar...");
+        }
+
+        const soAno = /\d{4}/.exec(periodo);
+        if (soAno) return { ano: soAno[0], mes: 0 };
+
+        console.warn("projects.js: não foi possível ler o ano em 'periodo' de", p.titulo, "— projeto não exibido.");
+        return null;
+    }
+
+    const chave = x => Number(x.inicio.ano) * 12 + x.inicio.mes;
+
+    // Ordena por data de início; empates mantêm a ordem do array.
+    const ordenados = projetos
+        .map(p => ({ p, inicio: inicioDe(p) }))
+        .filter(x => x.inicio)
+        .sort((a, b) => RECENTE_PRIMEIRO ? chave(b) - chave(a) : chave(a) - chave(b));
+
+    // --- Renderização ---
+    // 1) Destaques no topo.
+    // 2) Linha do tempo com TODOS os projetos, inclusive os destaques,
+    //    agrupados por ano de início.
+    const destaques = ordenados.filter(x => x.p.destaque).map(x => x.p);
     if (destaques.length) {
         root.appendChild(criarGrupo("Destaques", destaques, "featured-grid"));
     }
 
-    // Ano de início = primeiro ano que aparece em "periodo".
-    // Usado tanto para criar os grupos quanto para filtrar, para que um projeto
-    // que atravessa anos apareça em um único grupo.
-    const anoDe = p => p.periodo.match(/\d{4}/)?.[0];
-
-    const anos = [...new Set(demais.map(anoDe).filter(Boolean))].sort().reverse();
+    const anos = [...new Set(ordenados.map(x => x.inicio.ano))];
     anos.forEach(ano => {
-        root.appendChild(criarGrupo(ano, demais.filter(p => anoDe(p) === ano)));
+        const doAno = ordenados.filter(x => x.inicio.ano === ano).map(x => x.p);
+        root.appendChild(criarGrupo(ano, doAno));
     });
 })();
