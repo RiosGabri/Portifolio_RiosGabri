@@ -101,7 +101,7 @@
     }
 
     // --- Renderização ---
-    // Destaques no topo; o restante agrupado por período, do mais recente ao mais antigo.
+    // Destaques no topo; o restante agrupado por ano de início, do mais recente ao mais antigo.
     const destaques = projetos.filter(p => p.destaque);
     const demais = projetos.filter(p => !p.destaque);
 
@@ -109,9 +109,13 @@
         root.appendChild(criarGrupo("Destaques", destaques, "featured-grid"));
     }
 
-    const anos = [...new Set(demais.map(p => p.periodo.match(/\d{4}/)?.[0]).filter(Boolean))].sort().reverse();
+    // Ano de início = primeiro ano que aparece em "periodo".
+    // Usado tanto para criar os grupos quanto para filtrar, para que um projeto
+    // que atravessa anos apareça em um único grupo.
+    const anoDe = p => p.periodo.match(/\d{4}/)?.[0];
+
+    const anos = [...new Set(demais.map(anoDe).filter(Boolean))].sort().reverse();
     anos.forEach(ano => {
-        const projetosDoAno = demais.filter(p => p.periodo.includes(ano));
-        root.appendChild(criarGrupo(ano, projetosDoAno));
+        root.appendChild(criarGrupo(ano, demais.filter(p => anoDe(p) === ano)));
     });
 })();
