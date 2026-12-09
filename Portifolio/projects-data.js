@@ -4,10 +4,11 @@
 //
 // periodo:     "Mês/AAAA até Mês/AAAA", com o mês em 3 letras em português
 //              (Jan, Fev, Mar, Abr, Mai, Jun, Jul, Ago, Set, Out, Nov, Dez).
-//              O primeiro "Mês/AAAA" define o ano e a posição na linha do tempo.
+//              O primeiro "Mês/AAAA" define o semestre do projeto e sua posição
+//              na linha do tempo (Jan–Jun = AAAA.1, Jul–Dez = AAAA.2).
 // duracao:     tempo de duração do projeto.
 // destaque:    true exibe o projeto também no bloco "Destaques" (manter 3 ou 4).
-//              Ele continua aparecendo na linha do tempo, no seu ano.
+//              Ele continua aparecendo na linha do tempo, no seu semestre.
 // tecnologias: lista de strings; pode ficar vazia.
 // resumo:      uma ou duas linhas, exibidas no card.
 // descricao:   texto completo, exibido no modal.
