@@ -40,5 +40,49 @@ const projetos = [
         tecnologias: ["Python", "NumPy", "SymPy", "Matplotlib"],
         repo: "https://github.com/LarissaGiovanna/math",
         destaque: false
+    },
+    {
+        titulo: "ARCA Ensina",
+        subtitulo: "Plataforma de Apoio à Prática Clínica",
+        periodo: "Fev/2026 até Jun/2026",
+        duracao: "5 meses",
+        resumo: "Plataforma web voltada a pediatras intensivistas, que centraliza protocolos médicos e oferece ferramentas de apoio à prática clínica, como calculadoras de medicamentos e consulta offline.",
+        descricao: "O ARCA Ensina é uma aplicação web multiplataforma destinada a pediatras intensivistas, reunindo protocolos médicos, calculadoras de medicamentos, bulário digital e ferramentas de apoio aos fluxos clínicos. A plataforma também oferece funcionalidades offline e recursos de exportação de dados para pesquisa. Atuei como Tech Lead por três meses, com foco no desenvolvimento backend utilizando Python, Django e Django REST Framework, contribuindo para a implementação de regras de negócio, APIs, operações com o banco de dados e testes automatizados.",
+        tecnologias: ["Python", "Django", "Django REST Framework", "PostgreSQL", "React", "TypeScript", "Vite", "Docker"],
+        repo: "https://github.com/ArcaEnsina/Arca_Ensina",
+        destaque: true
+    },
+    {
+        titulo: "Organizei",
+        subtitulo: "Plataforma de Gestão Financeira Pessoal",
+        periodo: "Mar/2026 até Mai/2026",
+        duracao: "3 meses",
+        resumo: "Aplicação web de gestão financeira pessoal para registrar receitas e despesas, acompanhar contas e organizar orçamentos, metas, investimentos e assinaturas recorrentes.",
+        descricao: "O Organizei é uma plataforma de gestão financeira pessoal que centraliza o controle de receitas e despesas, contas bancárias, categorização de transações, orçamentos, metas de consumo e investimentos. Também permite gerenciar despesas fixas e assinaturas recorrentes, além de acompanhar o fluxo financeiro por meio de um dashboard. Desenvolvido em equipe com Django, o projeto conta com banco de dados relacional, testes automatizados e integração contínua. Minha atuação foi principalmente no backend, com participação full stack na implementação da funcionalidade de despesas recorrentes durante a etapa final do projeto.",
+        tecnologias: ["Python", "Django", "PostgreSQL", "HTML", "CSS", "JavaScript", "GitHub Actions"],
+        repo: "https://github.com/DoctahW/organizei",
+        destaque: false
+    },
+    {
+        titulo: "Lamuvi",
+        subtitulo: "Diário Pessoal de Filmes",
+        periodo: "Mar/2026 até Jun/2026",
+        duracao: "4 meses",
+        resumo: "Diário digital de cinema para catalogar filmes, registrar avaliações e resenhas e acompanhar o histórico de filmes assistidos em um perfil pessoal.",
+        descricao: "O Lamuvi é uma aplicação de diário de filmes com uma proposta privada e minimalista, voltada ao registro e à organização de experiências cinematográficas. Permite explorar um catálogo de filmes, pesquisar por títulos e gêneros, registrar avaliações e resenhas e acompanhar o histórico pessoal por meio de um perfil personalizável. O projeto também incorpora funcionalidades de acessibilidade e recursos de autenticação, com backend desenvolvido em Node.js e Express e persistência em SQLite.",
+        tecnologias: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "SQLite"],
+        repo: "https://github.com/RiosGabri/Lamuvi",
+        destaque: false
+    },
+    {
+        titulo: "Watermelon Game",
+        subtitulo: "Jogo de Combinação de Frutas",
+        periodo: "Abr/2026 até Jun/2026",
+        duracao: "3 meses",
+        resumo: "Jogo 2D em que o jogador combina frutas iguais para formar outras maiores, acumular pontos e alcançar o objetivo de criar uma melancia.",
+        descricao: "O Watermelon Game é um jogo 2D inspirado na mecânica de combinação de frutas. O jogador controla a posição e o lançamento das frutas, que se fundem ao colidir com outras do mesmo tipo, formando frutas maiores e aumentando a pontuação. A partida também apresenta obstáculos com efeitos próprios, como bombas, cogumelos e pimentas, além de um limite que determina a condição de derrota. O projeto utiliza simulação física para controlar as colisões e interações entre os elementos do jogo.",
+        tecnologias: ["C", "Raylib", "Chipmunk2D", "CMake"],
+        repo: "https://github.com/RiosGabri/Watermelon_Game",
+        destaque: false
     }
 ];
