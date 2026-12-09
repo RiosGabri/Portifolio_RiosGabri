@@ -174,3 +174,25 @@ header nav {
     gap: 25px;          /* espaço entre os itens */
 }
 
+/* ------ BOTÃO BAIXAR CV ------ */
+.cv-download {
+    margin-top: 25px;
+}
+
+.cv-button {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 4px 4px 10px var(--shadow-dark),
+                -4px -4px 10px var(--shadow-light);
+    transition: 0.2s ease;
+}
+
+.cv-button:hover {
+    color: #fff;
+    filter: brightness(1.08);
+}
+
