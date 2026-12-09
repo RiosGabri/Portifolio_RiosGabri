@@ -1,11 +1,14 @@
 // Dados dos projetos exibidos em projects.html.
 // Para adicionar um projeto, inclua um objeto neste array.
-// A ordem no array não importa: a página ordena pela data de início.
+// A página ordena pela data de início (o primeiro "Mês/AAAA" de periodo)
+// e usa a conclusão como desempate. A ordem do array só decide em caso de
+// início e conclusão iguais.
 //
 // periodo:     "Mês/AAAA até Mês/AAAA", com o mês em 3 letras em português
 //              (Jan, Fev, Mar, Abr, Mai, Jun, Jul, Ago, Set, Out, Nov, Dez).
-//              O primeiro "Mês/AAAA" define o semestre do projeto e sua posição
-//              na linha do tempo (Jan–Jun = AAAA.1, Jul–Dez = AAAA.2).
+//              O primeiro "Mês/AAAA" define o semestre do projeto
+//              (Jan–Jun = AAAA.1, Jul–Dez = AAAA.2) e a ordem na linha do tempo.
+//              O segundo é usado para desempatar projetos iniciados no mesmo mês.
 // duracao:     tempo de duração do projeto.
 // destaque:    true exibe o projeto também no bloco "Destaques" (manter 3 ou 4).
 //              Ele continua aparecendo na linha do tempo, no seu semestre.

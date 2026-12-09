@@ -101,8 +101,9 @@
     }
 
     // --- Cronologia ---
-    // true: do mais recente ao mais antigo (semestres e projetos dentro de cada semestre).
-    // false: do mais antigo ao mais recente.
+    // Os semestres são exibidos do mais recente ao mais antigo.
+    // Dentro de cada semestre, os projetos são ordenados pelo início
+    // (primeiro "Mês/AAAA" de "periodo"), usando a conclusão como desempate.
     const RECENTE_PRIMEIRO = true;
 
     const MESES = {
@@ -115,16 +116,22 @@
         return ano + "." + (mes < 6 ? 1 : 2);
     }
 
-    // Início do projeto = primeiro "Mês/AAAA" de "periodo" (ex.: "Ago/2025 até Dez/2025").
+    function lerMesAno(ocorrencia) {
+        const mes = MESES[ocorrencia[1].toLowerCase()];
+        if (mes === undefined) return null;
+        return { ano: ocorrencia[2], mes };
+    }
+
+    // Início = primeiro "Mês/AAAA" de "periodo" (ex.: "Ago/2025 até Dez/2025").
     // Retorna { ano, mes, semestre } ou null se não for possível ler o ano.
     function inicioDe(p) {
         const periodo = p.periodo || "";
 
         const comMes = /([A-Za-z]{3})\/(\d{4})/.exec(periodo);
         if (comMes) {
-            const mes = MESES[comMes[1].toLowerCase()];
-            if (mes !== undefined) {
-                return { ano: comMes[2], mes, semestre: semestreDe(comMes[2], mes) };
+            const data = lerMesAno(comMes);
+            if (data) {
+                return { ano: data.ano, mes: data.mes, semestre: semestreDe(data.ano, data.mes) };
             }
             console.warn("projects.js: mês desconhecido em 'periodo' de", p.titulo, "— use Jan, Fev, Mar...");
         }
@@ -136,24 +143,51 @@
         return null;
     }
 
-    const chave = x => Number(x.inicio.ano) * 12 + x.inicio.mes;
+    // Conclusão = último "Mês/AAAA" de "periodo" (ex.: "Ago/2025 até Dez/2025" -> Dez/2025).
+    // Retorna { ano, mes } ou null se não for possível ler o ano.
+    function fimDe(p) {
+        const periodo = p.periodo || "";
 
-    // Ordena por data de início; empates mantêm a ordem do array.
+        const ocorrencias = [...periodo.matchAll(/([A-Za-z]{3})\/(\d{4})/g)];
+        const ultima = ocorrencias[ocorrencias.length - 1];
+        if (ultima) {
+            const data = lerMesAno(ultima);
+            if (data) return data;
+            console.warn("projects.js: mês desconhecido no fim de 'periodo' de", p.titulo, "— use Jan, Fev, Mar...");
+        }
+
+        const soAno = /\d{4}/.exec(periodo);
+        if (soAno) return { ano: soAno[0], mes: 0 };
+
+        console.warn("projects.js: não foi possível ler o fim de 'periodo' de", p.titulo, "— projeto não exibido.");
+        return null;
+    }
+
+    const chave = data => Number(data.ano) * 12 + data.mes;
+
+    // Ordena pelo início; em caso de empate, pela conclusão.
+    // Empates em ambos mantêm a ordem do array.
     const ordenados = projetos
-        .map(p => ({ p, inicio: inicioDe(p) }))
-        .filter(x => x.inicio)
-        .sort((a, b) => RECENTE_PRIMEIRO ? chave(b) - chave(a) : chave(a) - chave(b));
+        .map((p, indice) => ({ p, inicio: inicioDe(p), fim: fimDe(p), indice }))
+        .filter(x => x.inicio && x.fim)
+        .sort((a, b) =>
+            (chave(a.inicio) - chave(b.inicio)) ||
+            (chave(a.fim) - chave(b.fim)) ||
+            (a.indice - b.indice)
+        );
 
     // --- Renderização ---
     // 1) Destaques no topo.
     // 2) Linha do tempo com TODOS os projetos, inclusive os destaques,
-    //    agrupados por semestre de início.
+    //    agrupados por semestre de início e ordenados por conclusão
+    //    dentro de cada semestre.
     const destaques = ordenados.filter(x => x.p.destaque).map(x => x.p);
     if (destaques.length) {
         root.appendChild(criarGrupo("Destaques", destaques, "featured-grid"));
     }
 
-    const semestres = [...new Set(ordenados.map(x => x.inicio.semestre))];
+    const semestres = [...new Set(ordenados.map(x => x.inicio.semestre))].sort();
+    if (RECENTE_PRIMEIRO) semestres.reverse();
     semestres.forEach(semestre => {
         const doSemestre = ordenados.filter(x => x.inicio.semestre === semestre).map(x => x.p);
         root.appendChild(criarGrupo(semestre, doSemestre));
