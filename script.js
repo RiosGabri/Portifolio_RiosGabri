@@ -1,4 +1,3 @@
-// --- Fade-in ---
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add("show");
@@ -6,7 +5,6 @@ const observer = new IntersectionObserver((entries) => {
 });
 document.querySelectorAll(".fade").forEach(el => observer.observe(el));
 
-// --- Voltar ao topo ---
 const btn = document.createElement("button");
 btn.id = "backToTop";
 btn.textContent = "↑";

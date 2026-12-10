@@ -1,13 +1,7 @@
-// Renderiza a página de projetos a partir de projects-data.js
-// e controla o modal de detalhes.
-// Deve ser carregado ANTES de script.js, para que o fade-in
-// observe os cards criados aqui.
-
 (function () {
     const root = document.getElementById("projects-root");
     if (!root || typeof projetos === "undefined") return;
 
-    // --- Helpers ---
     function el(tag, className, text) {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -19,7 +13,6 @@
         return el("span", "tag", texto);
     }
 
-    // --- Modal ---
     const modalBg = document.getElementById("modal-bg");
     const modalTitle = document.getElementById("modal-title");
     const modalMeta = document.getElementById("modal-meta");
@@ -54,7 +47,6 @@
         if (e.target === modalBg) fecharModal();
     });
 
-    // --- Cards e grupos ---
     function criarCard(p) {
         const card = el("article", "project-card fade");
 
@@ -100,10 +92,6 @@
         return group;
     }
 
-    // --- Cronologia ---
-    // Os semestres são exibidos do mais recente ao mais antigo.
-    // Dentro de cada semestre, os projetos são ordenados pelo início
-    // (primeiro "Mês/AAAA" de "periodo"), usando a conclusão como desempate.
     const RECENTE_PRIMEIRO = true;
 
     const MESES = {
@@ -111,7 +99,6 @@
         jul: 6, ago: 7, set: 8, out: 9, nov: 10, dez: 11
     };
 
-    // Semestre pelo mês de início: Jan–Jun = ".1", Jul–Dez = ".2" (ex.: Ago/2025 -> "2025.2").
     function semestreDe(ano, mes) {
         return ano + "." + (mes < 6 ? 1 : 2);
     }
@@ -122,8 +109,6 @@
         return { ano: ocorrencia[2], mes };
     }
 
-    // Início = primeiro "Mês/AAAA" de "periodo" (ex.: "Ago/2025 até Dez/2025").
-    // Retorna { ano, mes, semestre } ou null se não for possível ler o ano.
     function inicioDe(p) {
         const periodo = p.periodo || "";
 
@@ -143,8 +128,6 @@
         return null;
     }
 
-    // Conclusão = último "Mês/AAAA" de "periodo" (ex.: "Ago/2025 até Dez/2025" -> Dez/2025).
-    // Retorna { ano, mes } ou null se não for possível ler o ano.
     function fimDe(p) {
         const periodo = p.periodo || "";
 
@@ -165,8 +148,6 @@
 
     const chave = data => Number(data.ano) * 12 + data.mes;
 
-    // Ordena pelo início; em caso de empate, pela conclusão.
-    // Empates em ambos mantêm a ordem do array.
     const ordenados = projetos
         .map((p, indice) => ({ p, inicio: inicioDe(p), fim: fimDe(p), indice }))
         .filter(x => x.inicio && x.fim)
@@ -176,11 +157,6 @@
             (a.indice - b.indice)
         );
 
-    // --- Renderização ---
-    // 1) Destaques no topo.
-    // 2) Linha do tempo com TODOS os projetos, inclusive os destaques,
-    //    agrupados por semestre de início e ordenados por conclusão
-    //    dentro de cada semestre.
     const destaques = ordenados.filter(x => x.p.destaque).map(x => x.p);
     if (destaques.length) {
         root.appendChild(criarGrupo("Destaques", destaques, "featured-grid"));

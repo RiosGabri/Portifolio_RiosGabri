@@ -1,5 +1,3 @@
-/* Estilos exclusivos da página de projetos (projects.html). */
-
 .projects-group {
     margin: 25px;
     margin-bottom: 40px;
@@ -11,7 +9,6 @@
     font-size: 20px;
 }
 
-/* Grade responsiva: quantas colunas couberem, sem media query. */
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
@@ -48,13 +45,6 @@
 .project-period {
     font-style: italic;
     font-size: 13px;
-}
-
-.project-duration {
-    margin: 0;
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 600;
 }
 
 .project-summary {
@@ -98,7 +88,6 @@
     text-decoration: underline;
 }
 
-/* Modal: espaçamento dos novos elementos */
 .modal .tags {
     margin: 15px 0;
 }
