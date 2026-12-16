@@ -1,75 +1,192 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Início — Gabriel Parméra</title>
+    <title>Gabriel Rios Parméra — Full Stack com ênfase em Backend</title>
+    <meta name="description" content="Portfólio de Gabriel Rios Parméra, estudante de Ciência da Computação na CESAR School e desenvolvedor Full Stack com ênfase em backend. 14 projetos reais, CV e contato.">
+    <meta name="theme-color" content="#05070A">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem("portfolio-theme");
+                if (theme === "light" || theme === "dark") {
+                    document.documentElement.dataset.theme = theme;
+                }
+                var lang = localStorage.getItem("portfolio-lang");
+                if (lang === "en" || lang === "pt") {
+                    document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+                }
+            } catch (error) {}
+        })();
+    </script>
 </head>
-
 <body>
+    <a class="skip-link" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
 
-<header class="neu-card fade">
-    <h1>Gabriel Rios Parméra</h1>
-    <div class="avatar-container fade">
-        <img src="assets/images/minha-foto.jpg" alt="Foto de Gabriel Parméra" class="avatar">
-    </div>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#top" aria-label="Gabriel Rios Parméra — início" data-i18n-aria="nav.home">Gabriel Rios Parméra</a>
+            <nav class="primary-nav" aria-label="Navegação principal" data-i18n-aria="nav.label">
+                <a href="#sobre" data-i18n="nav.about">Sobre</a>
+                <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+                <a href="#contato" data-i18n="nav.contact">Contato</a>
+            </nav>
+            <div class="controls">
+                <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria="controls.langLabel">
+                    <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
+                    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar para modo claro">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4a8.4 8.4 0 1 0 11.2 11.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                    <span data-theme-label>Claro</span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-    <nav>
-        <ul class="menu">
-            <li><a href="index.html">Início</a></li>
-            <li><a href="projects.html">Projetos</a></li>
-            <li><a href="contact.html">Contato</a></li>
-        </ul>
-    </nav>
-</header>
+    <main id="conteudo">
+        <section class="hero" id="top" aria-labelledby="hero-title">
+            <div class="hero-intro">
+                <p class="request-line"><span class="request-method">POST</span><span>/perfil</span><span class="request-status">· 200 OK</span></p>
+                <h1 id="hero-title"><span class="sr-only">Gabriel Rios Parméra — </span>Full<br>Stack<br><span class="h1-qualifier" data-i18n="hero.qualifier">ênfase em</span><span class="h1-backend">Backend</span></h1>
+                <p class="hero-sub" data-i18n="hero.subtitle">Estudante de Ciência da Computação na CESAR School, desenvolvedor Full Stack com ênfase em backend. Projetos em equipe com período, tecnologias e papel real declarados.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="Curr%C3%ADculo-Gabriel-Parm%C3%A9ra.pdf" download="Currículo-Gabriel-Parméra.pdf" data-i18n="hero.cv">Baixar CV</a>
+                    <a class="btn btn-outline" href="mailto:grp@cesar.school">grp@cesar.school</a>
+                </div>
+                <div class="hero-links">
+                    <a href="https://github.com/RiosGabri" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    <a href="https://www.linkedin.com/in/gabrielrios" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+                </div>
+                <ul class="hero-meta" aria-label="Resumo do portfólio" data-i18n-aria="hero.metaAria">
+                    <li data-i18n="hero.metaProjects">14 projetos</li>
+                    <li data-i18n="hero.metaSemesters">3 semestres</li>
+                    <li data-i18n="hero.metaPeriod">2025–2026</li>
+                </ul>
+                <div class="hero-photo">
+                    <img src="assets/images/minha-foto.jpg" width="354" height="472" alt="Foto de Gabriel Rios Parméra" data-i18n-alt="hero.photoAlt">
+                    <p><span data-i18n="hero.photoLine1">Recife · Brasil</span><br><span data-i18n="hero.photoLine2">Disponível para estágio</span><br><span data-i18n="hero.photoLine3">Backend · Full Stack</span></p>
+                </div>
+            </div>
 
-<section class="neu-card fade">
-    <h2>Bem-vindo ao meu Portfólio</h2>
-    <p>
-        Estudante de Ciência da Computação brasileiro e desenvolvedor em formção, apaixonado em programação FullStack, com ênfase em BackEnd. 
-        Trabalho com Python, C e JavaScript no desenvolvimento de aplicações funcionais.
-    </p>
-</section>
+            <div class="hero-index">
+                <div class="data-field" aria-hidden="true"></div>
+                <div class="index-head">
+                    <span data-i18n="hero.diagramIndex">Índice de projetos · 14 registros</span>
+                    <em data-i18n="hero.diagramRange">2025.2 → 2026.2</em>
+                </div>
+                <div class="bars-band" aria-hidden="true">
+                    <div class="bars"></div>
+                    <svg viewBox="0 0 900 58" preserveAspectRatio="none" focusable="false"><path d="M0,42 C90,8 160,8 250,32 C340,58 430,54 520,29 C610,4 690,9 780,34 C830,47 870,45 900,38" vector-effect="non-scaling-stroke"/></svg>
+                </div>
+                <div class="hero-flow" id="hero-flow" aria-label="Projetos em destaque" data-i18n-aria="hero.diagramAria"></div>
+                <div class="index-rail">
+                    <span>2025.2</span><i aria-hidden="true"></i><span class="rail-line" aria-hidden="true"></span><span>2026.2</span>
+                    <a class="rail-link" href="#projetos" data-i18n="hero.allProjects">Ver todos os 14 projetos</a>
+                </div>
+            </div>
+        </section>
 
-<section class="neu-card fade">
-    <h2>Quem sou eu</h2>
-    <p>
-        Sou estudante na Cesar School e desenvolvedor Full Stack em formação, com foco em back-end. 
-        Atuo com Python, APIs, boas práticas de programação e na estruturação de sistemas eficientes e escaláveis.
-        Tenho interesse em aprendizado contínuo, criação de soluções funcionais e atuação em ambientes que envolvem tecnologia, desenvolvimento de software e inovação.
-    </p>
-</section>
+        <section class="section about" id="sobre" aria-labelledby="about-title">
+            <div class="section-heading">
+                <h2 id="about-title" data-i18n="about.title">Sobre</h2>
+                <p class="section-request">GET /sobre</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-copy">
+                    <p class="about-lead" data-i18n="about.p1">Sou Gabriel Rios Parméra, estudante de Ciência da Computação na CESAR School, no Recife. Desenvolvo aplicações full stack com ênfase em backend, trabalhando com Python, Django, FastAPI, bancos de dados relacionais e também com JavaScript, TypeScript e React no frontend.</p>
+                    <p data-i18n="about.p2">Busco uma oportunidade de estágio em desenvolvimento de software para aprender, contribuir com o time e evoluir tecnicamente, aplicando boas práticas de engenharia, testes automatizados e versionamento consistente. Tenho interesse em backend, APIs, dados e soluções que resolvam problemas reais.</p>
+                    <div class="about-experience">
+                        <h3 data-i18n="about.experienceTitle">Atuação em destaque</h3>
+                        <ol class="experience-list">
+                            <li><div><strong data-i18n="about.exp1Role">Tech Lead de Backend · Fev–Jun 2026</strong><p data-i18n="about.exp1Text">Liderança do backend do ARCA Ensina por três meses, com foco em Python, Django e Django REST Framework, regras de negócio, APIs e testes automatizados.</p></div></li>
+                            <li><div><strong data-i18n="about.exp2Role">Desenvolvimento de firmware · Jul 2026–atual</strong><p data-i18n="about.exp2Text">Firmware ESP32 do Jardim Sentinela, simulado no Wokwi, com leituras enviadas para uma API em Java e Spring Boot. Projeto premiado com o 1º lugar no Hackathon Aries 2026.</p></div></li>
+                            <li><div><strong data-i18n="about.exp3Role">Backend · Mar–Mai 2026</strong><p data-i18n="about.exp3Text">Atuação principal no backend do Organizei com Django, PostgreSQL, testes automatizados e integração contínua, além de participação full stack em despesas recorrentes.</p></div></li>
+                            <li><div><strong data-i18n="about.exp4Role">Rocket Lab 2026.2 · V(dev) · Set–Nov 2026</strong><p data-i18n="about.exp4Text">Trilha promovida pela Visagio com projetos de engenharia de dados, API, IA generativa e o case final V-Energy Grid 360.</p></div></li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="about-facts">
+                    <h3 data-i18n="about.factsTitle">Dados rápidos</h3>
+                    <dl class="facts-list">
+                        <div class="fact"><dt data-i18n="about.factEducationLabel">Formação</dt><dd data-i18n="about.factEducationValue">Ciência da Computação · CESAR School · Ago/2025 – Ago/2029</dd></div>
+                        <div class="fact"><dt data-i18n="about.factFocusLabel">Foco</dt><dd data-i18n="about.factFocusValue">Desenvolvimento Full Stack com ênfase em backend</dd></div>
+                        <div class="fact"><dt data-i18n="about.factLocationLabel">Local</dt><dd data-i18n="about.factLocationValue">Recife, PE · Brasil</dd></div>
+                        <div class="fact"><dt data-i18n="about.factLanguagesLabel">Idiomas</dt><dd data-i18n="about.factLanguagesValue">Português nativo · Inglês avançado (C1, Cambridge CAE, 2024)</dd></div>
+                        <div class="fact"><dt data-i18n="about.factAwardLabel">Reconhecimento</dt><dd data-i18n="about.factAwardValue">1º lugar no Hackathon Aries 2026 com o Jardim Sentinela</dd></div>
+                        <div class="fact"><dt data-i18n="about.factAvailabilityLabel">Disponibilidade</dt><dd data-i18n="about.factAvailabilityValue">Estágio em desenvolvimento de software</dd></div>
+                    </dl>
+                </div>
+            </div>
+            <div class="skills">
+                <h3 data-i18n="about.skillsTitle">Competências técnicas</h3>
+                <div class="skills-grid">
+                    <div class="skill-col"><h4 data-i18n="about.skillBackendLabel">Backend &amp; APIs</h4><p data-i18n="about.skillBackendValue">Python · Django · Django REST Framework · FastAPI · Flask · SQL · PostgreSQL · SQLite</p></div>
+                    <div class="skill-col"><h4 data-i18n="about.skillFrontendLabel">Frontend</h4><p data-i18n="about.skillFrontendValue">HTML5 · CSS3 · JavaScript · TypeScript · React · Vite</p></div>
+                    <div class="skill-col"><h4 data-i18n="about.skillDataLabel">Dados &amp; IA</h4><p data-i18n="about.skillDataValue">Databricks · PySpark · Delta Lake · PydanticAI · OpenRouter · LLM</p></div>
+                    <div class="skill-col"><h4 data-i18n="about.skillSystemsLabel">Sistemas &amp; Ferramentas</h4><p data-i18n="about.skillSystemsValue">C · C++ · Arduino · ESP32 · Linux · Bash · Git · GitHub · Docker · GitHub Actions · Wokwi · VS Code · Jira</p></div>
+                </div>
+            </div>
+        </section>
 
-<section class="neu-card fade">
-    <h2>Objetivo Profissional</h2>
-    <p>
-        Meu objetivo é atuar como Desenvolvedor Full Stack com foco em Backend, aplicando Python, JavaScript e boas práticas de engenharia de software para criar aplicações web bem estruturadas e eficientes. 
-        Busco oportunidades de estágio onde eu possa aprender, contribuir com o time e desenvolver minhas habilidades técnicas
-    </p>
-</section>
+        <section class="section projects-section" id="projetos" aria-labelledby="projects-title">
+            <div class="projects-head">
+                <div class="section-heading">
+                    <h2 id="projects-title" data-i18n="projects.title">Projetos</h2>
+                    <p class="section-request">GET /projetos</p>
+                </div>
+                <p class="projects-intro" data-i18n="projects.intro">14 projetos em equipe, agrupados por semestre. Cada registro traz período, duração, tecnologias e o papel real que exerci.</p>
+            </div>
+            <div class="projects-toolbar">
+                <div class="filters" role="group" aria-label="Filtrar projetos" data-i18n-aria="projects.filterLabel">
+                    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true"><span data-i18n="projects.filterAll">Todos</span><span class="filter-count">14</span></button>
+                    <button type="button" class="filter-btn" data-filter="featured" aria-pressed="false"><span data-i18n="projects.filterFeatured">Destaques</span><span class="filter-count">4</span></button>
+                    <button type="button" class="filter-btn" data-filter="2026.2" aria-pressed="false">2026.2<span class="filter-count">7</span></button>
+                    <button type="button" class="filter-btn" data-filter="2026.1" aria-pressed="false">2026.1<span class="filter-count">4</span></button>
+                    <button type="button" class="filter-btn" data-filter="2025.2" aria-pressed="false">2025.2<span class="filter-count">3</span></button>
+                </div>
+                <p class="projects-status" id="projects-status" aria-live="polite">14 projetos exibidos</p>
+            </div>
+            <div id="projects-root" class="projects-root"></div>
+            <noscript><p class="noscript-note">Ative o JavaScript para ver a lista completa de projetos. / Enable JavaScript to see the full project list.</p></noscript>
+        </section>
 
-<section class="neu-card fade">
-    <h2>Habilidades Técnicas e Ferramentas</h2>
-    <ul>
-        <li><strong>Backend:</strong> Python, Flask e C para desenvolvimento de regras de negócio e soluções de software.</li>
-        <li><strong>Frontend:</strong> HTML5, CSS3 e JavaScript para construção de interfaces web responsivas</li>
-        <li><strong>Ferramentas:</strong> Git, GitHub e VS Code no fluxo de desenvolvimento e controle de versão.</li>
-        <li><strong>Boas práticas:</strong> Organização de código, versionamento consistente e separação de camadas entre front-end, back-end e dados.</li>
-    </ul>
-</section>
+        <section class="section contact" id="contato" aria-labelledby="contact-title">
+            <div class="section-heading">
+                <h2 id="contact-title" data-i18n="contact.title">Contato</h2>
+                <p class="section-request">POST /contato</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-copy">
+                    <p class="contact-lead" data-i18n="contact.lead">Aberto a oportunidades de estágio em desenvolvimento Full Stack, com ênfase em backend.</p>
+                    <p data-i18n="contact.text">Para conversar sobre vagas, projetos ou uma possível colaboração, estes são os canais diretos:</p>
+                    <a class="btn btn-primary contact-cv" href="Curr%C3%ADculo-Gabriel-Parm%C3%A9ra.pdf" download="Currículo-Gabriel-Parméra.pdf" data-i18n="contact.cvCta">Baixar CV</a>
+                </div>
+                <address class="contact-links">
+                    <a class="contact-row" href="mailto:grp@cesar.school"><span class="contact-label" data-i18n="contact.emailLabel">E-mail</span><span class="contact-value">grp@cesar.school</span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+                    <a class="contact-row" href="https://www.linkedin.com/in/gabrielrios" target="_blank" rel="noopener"><span class="contact-label" data-i18n="contact.linkedinLabel">LinkedIn</span><span class="contact-value">linkedin.com/in/gabrielrios</span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+                    <a class="contact-row" href="https://github.com/RiosGabri" target="_blank" rel="noopener"><span class="contact-label" data-i18n="contact.githubLabel">GitHub</span><span class="contact-value">github.com/RiosGabri</span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+                    <a class="contact-row" href="Curr%C3%ADculo-Gabriel-Parm%C3%A9ra.pdf" download="Currículo-Gabriel-Parméra.pdf"><span class="contact-label" data-i18n="contact.cvLabel">Currículo em PDF</span><span class="contact-value">Currículo-Gabriel-Parméra.pdf</span><span class="contact-arrow" aria-hidden="true">↓</span></a>
+                </address>
+            </div>
+        </section>
+    </main>
 
-<section class="neu-card fade">
-    <h2>Experiência / Formação</h2>
-    <p><strong>CESAR School</strong> — Graduação em Ciência da Computação</p>
-    <p><em>Início: Agosto/2025</em></p>
-    <p><em>Conclusão: Agosto/2029</em></p>
-</section>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p data-i18n="footer.rights">© 2026 Gabriel Rios Parméra</p>
+            <p class="footer-note" data-i18n="footer.built">Site estático em HTML, CSS e JavaScript.</p>
+            <a href="#top" data-i18n="footer.top">Voltar ao topo ↑</a>
+        </div>
+    </footer>
 
-<footer class="neu-footer fade">
-    <p>© 2025 — Desenvolvido por Gabriel Parméra</p>
-</footer>
-
-<script src="script.js"></script>
+    <script src="projects-data.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
